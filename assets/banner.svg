@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%">
+  <style>
+    /* Default (Dark Mode) */
+    :root {
+      --bg-color-1: #0a0a0a;
+      --bg-color-2: #171720;
+      --bg-color-3: #0f141e;
+      --grid-color: rgba(255, 255, 255, 0.05);
+      --text-color: #ffffff;
+      --subtext-color: #a1a1aa;
+      --accent-box-fill: rgba(139, 92, 246, 0.05);
+      --path-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Light Mode */
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-color-1: #f8fafc;
+        --bg-color-2: #e2e8f0;
+        --bg-color-3: #f1f5f9;
+        --grid-color: rgba(0, 0, 0, 0.05);
+        --text-color: #0f172a;
+        --subtext-color: #475569;
+        --accent-box-fill: rgba(139, 92, 246, 0.08);
+        --path-color: rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes dash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .node-pulse {
+      animation: pulse 3s infinite ease-in-out;
+      transform-origin: center;
+    }
+    .node-pulse-delay {
+      animation: pulse 3s infinite ease-in-out;
+      animation-delay: 1.5s;
+      transform-origin: center;
+    }
+    .float-group {
+      animation: float 6s infinite ease-in-out;
+    }
+    .flow-path {
+      stroke-dasharray: 6 6;
+      animation: dash 1s linear infinite;
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--bg-color-1)" />
+      <stop offset="50%" stop-color="var(--bg-color-2)" />
+      <stop offset="100%" stop-color="var(--bg-color-3)" />
+    </linearGradient>
+
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="400" fill="url(#bg-grad)" rx="16" ry="16" />
+
+  <!-- Grid Pattern -->
+  <g stroke="var(--grid-color)" stroke-width="1">
+    <path d="M 0,50 L 1200,50 M 0,100 L 1200,100 M 0,150 L 1200,150 M 0,200 L 1200,200 M 0,250 L 1200,250 M 0,300 L 1200,300 M 0,350 L 1200,350" />
+    <path d="M 100,0 L 100,400 M 200,0 L 200,400 M 300,0 L 300,400 M 400,0 L 400,400 M 500,0 L 500,400 M 600,0 L 600,400 M 700,0 L 700,400 M 800,0 L 800,400 M 900,0 L 900,400 M 1000,0 L 1000,400 M 1100,0 L 1100,400" />
+  </g>
+
+  <!-- Abstract Network / Nodes (Left Side) -->
+  <g transform="translate(150, 200)" class="float-group">
+    <path d="M -80,-60 L 0,-20 L 60,-80 M 0,-20 L 20,40 L 90,20 M 20,40 L -40,80" stroke="url(#accent-grad)" stroke-width="3" fill="none" class="flow-path" />
+    <circle cx="-80" cy="-60" r="6" fill="#ec4899" filter="url(#glow)" class="node-pulse" />
+    <circle cx="0" cy="-20" r="8" fill="#8b5cf6" filter="url(#glow)" class="node-pulse-delay" />
+    <circle cx="60" cy="-80" r="5" fill="#3b82f6" filter="url(#glow)" class="node-pulse" />
+    <circle cx="20" cy="40" r="7" fill="#8b5cf6" filter="url(#glow)" class="node-pulse-delay" />
+    <circle cx="90" cy="20" r="6" fill="#ec4899" filter="url(#glow)" class="node-pulse" />
+    <circle cx="-40" cy="80" r="5" fill="#3b82f6" filter="url(#glow)" class="node-pulse-delay" />
+  </g>
+
+  <!-- Abstract Network / Nodes (Right Side) -->
+  <g transform="translate(1050, 200)" class="float-group" style="animation-delay: -3s;">
+    <path d="M 80,-60 L 0,-20 L -60,-80 M 0,-20 L -20,40 L -90,20 M -20,40 L 40,80" stroke="url(#accent-grad)" stroke-width="3" fill="none" class="flow-path" />
+    <circle cx="80" cy="-60" r="6" fill="#3b82f6" filter="url(#glow)" class="node-pulse-delay" />
+    <circle cx="0" cy="-20" r="8" fill="#8b5cf6" filter="url(#glow)" class="node-pulse" />
+    <circle cx="-60" cy="-80" r="5" fill="#ec4899" filter="url(#glow)" class="node-pulse-delay" />
+    <circle cx="-20" cy="40" r="7" fill="#8b5cf6" filter="url(#glow)" class="node-pulse" />
+    <circle cx="-90" cy="20" r="6" fill="#3b82f6" filter="url(#glow)" class="node-pulse-delay" />
+    <circle cx="40" cy="80" r="5" fill="#ec4899" filter="url(#glow)" class="node-pulse" />
+  </g>
+
+  <!-- Central Box indicating the "Black Box" -->
+  <g transform="translate(600, 200)">
+    <!-- Decorative Frame -->
+    <rect x="-350" y="-120" width="700" height="240" fill="none" stroke="url(#accent-grad)" stroke-width="2" rx="20" stroke-opacity="0.8" />
+    <rect x="-350" y="-120" width="700" height="240" fill="var(--accent-box-fill)" rx="20" />
+    
+    <!-- Title Text -->
+    <text x="0" y="-10" font-family="'Inter', 'Roboto', 'Segoe UI', sans-serif" font-weight="800" font-size="52" fill="var(--text-color)" text-anchor="middle" letter-spacing="1">
+      HOW LLMs REALLY WORK
+    </text>
+
+    <!-- Subtitle Text -->
+    <text x="0" y="45" font-family="'Inter', 'Roboto', 'Segoe UI', sans-serif" font-weight="400" font-size="22" fill="var(--subtext-color)" text-anchor="middle" letter-spacing="0.5">
+      Demystifying the "Black Box" of AI
+    </text>
+
+    <!-- Mini Pipeline Representation -->
+    <g transform="translate(0, 90)" font-family="'Inter', 'Roboto', 'Segoe UI', sans-serif" font-size="14" fill="#8b5cf6" font-weight="600" text-anchor="middle">
+      <text x="-240">TEXT</text>
+      <path d="M -190,-5 L -140,-5" stroke="var(--path-color)" stroke-width="2" fill="none" class="flow-path" />
+      <text x="-90">TOKENS</text>
+      <path d="M -40,-5 L 10,-5" stroke="var(--path-color)" stroke-width="2" fill="none" class="flow-path" />
+      <text x="70">EMBEDDINGS</text>
+      <path d="M 130,-5 L 180,-5" stroke="var(--path-color)" stroke-width="2" fill="none" class="flow-path" />
+      <text x="245">TRANSFORMER</text>
+    </g>
+  </g>
+</svg>
